@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tyler Martins — Finance Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --green:        #154734;
+    --green-mid:    #1e6347;
+    --green-light:  #2a7d5a;
+    --accent:       #c8e6c9;
+    --accent-bright:#81c784;
+    --white:        #f7f9f7;
+    --muted:        #6b8f7a;
+    --border:       rgba(200,230,201,0.18);
+    --card-bg:      rgba(255,255,255,0.03);
+    --black:        #0d140f;
+  }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Syne', sans-serif; background: var(--black); color: var(--white); min-height: 100vh; overflow-x: hidden; }
+  body::before {
+    content: ''; position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none; z-index: 0; opacity: 0.45;
+  }
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.4rem 3rem; border-bottom: 1px solid var(--border);
+    background: rgba(13,20,15,0.88); backdrop-filter: blur(14px);
+  }
+  .nav-logo { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--accent-bright); letter-spacing: 0.02em; }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent-bright); }
+  .hero { position: relative; min-height: 100vh; display: flex; align-items: center; padding: 8rem 3rem 5rem; overflow: hidden; }
+  .hero-grid-bg {
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(200,230,201,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(200,230,201,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-glow { position: absolute; width: 700px; height: 700px; border-radius: 50%; background: radial-gradient(circle, rgba(21,71,52,0.25) 0%, transparent 70%); top: -150px; right: -150px; pointer-events: none; }
+  .hero-content { position: relative; z-index: 1; max-width: 920px; }
+  .hero-eyebrow { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent-bright); margin-bottom: 1.5rem; opacity: 0; animation: fadeUp 0.8s 0.1s forwards; }
+  .hero h1 { font-family: 'DM Serif Display', serif; font-size: clamp(3.5rem, 8vw, 6.8rem); line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 1rem; opacity: 0; animation: fadeUp 0.8s 0.2s forwards; }
+  .hero h1 em { font-style: italic; color: var(--accent-bright); }
+  .hero-sub { font-size: 1rem; color: var(--muted); line-height: 1.75; max-width: 540px; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s 0.35s forwards; }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 2.5rem; opacity: 0; animation: fadeUp 0.8s 0.45s forwards; }
+  .tag { font-family: 'DM Mono', monospace; font-size: 0.66rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 0.9rem; border: 1px solid var(--border); color: var(--muted); border-radius: 2px; }
+  .hero-ctas { display: flex; gap: 1rem; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.8s 0.55s forwards; }
+  .btn-primary { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.85rem 2rem; background: var(--green-mid); color: var(--white); text-decoration: none; border-radius: 2px; border: 1px solid var(--green-light); transition: background 0.2s, transform 0.15s; }
+  .btn-primary:hover { background: var(--green-light); transform: translateY(-1px); }
+  .btn-secondary { font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; padding: 0.85rem 2rem; border: 1px solid var(--border); color: var(--muted); text-decoration: none; border-radius: 2px; transition: border-color 0.2s, color 0.2s; }
+  .btn-secondary:hover { border-color: var(--accent-bright); color: var(--accent-bright); }
+  .stats-strip { position: relative; z-index: 1; display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); margin: 0 3rem; opacity: 0; animation: fadeUp 0.8s 0.7s forwards; }
+  .stat-item { padding: 2rem 0; text-align: center; border-right: 1px solid var(--border); }
+  .stat-item:last-child { border-right: none; }
+  .stat-number { font-family: 'DM Serif Display', serif; font-size: 2.1rem; color: var(--accent-bright); display: block; line-height: 1; margin-bottom: 0.4rem; }
+  .stat-label { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  section { padding: 7rem 3rem; position: relative; z-index: 1; }
+  .section-header { display: flex; align-items: baseline; gap: 1.5rem; margin-bottom: 4rem; }
+  .section-num { font-family: 'DM Mono', monospace; font-size: 0.68rem; color: var(--accent-bright); letter-spacing: 0.1em; }
+  .section-title { font-family: 'DM Serif Display', serif; font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -0.02em; }
+  .section-line { flex: 1; height: 1px; background: var(--border); margin-left: 1rem; }
+  .projects-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5px; background: var(--border); border: 1px solid var(--border); }
+  .project-card { background: var(--black); padding: 2.75rem; position: relative; overflow: hidden; transition: background 0.3s; }
+  .project-card:hover { background: #111a12; }
+  .project-card::before { content: ''; position: absolute; top: 0; left: 0; width: 3px; height: 0; background: var(--accent-bright); transition: height 0.4s ease; }
+  .project-card:hover::before { height: 100%; }
+  .project-meta-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.75rem; }
+  .project-type { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); padding: 0.3rem 0.8rem; border: 1px solid rgba(129,199,132,0.3); border-radius: 2px; }
+  .project-year { font-family: 'DM Mono', monospace; font-size: 0.63rem; color: var(--muted); letter-spacing: 0.08em; }
+  .project-card h3 { font-family: 'DM Serif Display', serif; font-size: 1.5rem; line-height: 1.25; margin-bottom: 0.9rem; letter-spacing: -0.01em; }
+  .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.75; margin-bottom: 1.75rem; }
+  .project-highlights { list-style: none; margin-bottom: 1.75rem; }
+  .project-highlights li { font-size: 0.8rem; color: rgba(247,249,247,0.6); line-height: 1.65; padding: 0.38rem 0 0.38rem 1.1rem; border-bottom: 1px solid rgba(200,230,201,0.06); position: relative; }
+  .project-highlights li::before { content: '—'; position: absolute; left: 0; color: var(--accent-bright); font-size: 0.68rem; }
+  .project-tools { display: flex; flex-wrap: wrap; gap: 0.45rem; }
+  .tool-chip { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.08em; text-transform: uppercase; padding: 0.22rem 0.65rem; background: rgba(21,71,52,0.45); color: var(--accent); border-radius: 2px; }
+  .experience-list { display: flex; flex-direction: column; }
+  .exp-item { display: grid; grid-template-columns: 220px 1fr; gap: 3rem; padding: 2.5rem 0; border-bottom: 1px solid var(--border); }
+  .exp-item:first-child { border-top: 1px solid var(--border); }
+  .exp-period { font-family: 'DM Mono', monospace; font-size: 0.66rem; color: var(--accent-bright); letter-spacing: 0.1em; margin-bottom: 0.4rem; }
+  .exp-company { font-size: 0.85rem; color: var(--muted); }
+  .exp-role { font-family: 'DM Serif Display', serif; font-size: 1.35rem; margin-bottom: 0.3rem; letter-spacing: -0.01em; }
+  .exp-location { font-family: 'DM Mono', monospace; font-size: 0.63rem; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 1rem; }
+  .exp-bullets { list-style: none; }
+  .exp-bullets li { font-size: 0.86rem; color: rgba(247,249,247,0.62); line-height: 1.7; padding: 0.28rem 0 0.28rem 1.2rem; position: relative; }
+  .exp-bullets li::before { content: '·'; position: absolute; left: 0; color: var(--accent-bright); font-size: 1.1rem; line-height: 1.4; }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5px; background: var(--border); border: 1px solid var(--border); }
+  .skill-group { background: var(--black); padding: 2rem 2.5rem; }
+  .skill-group-title { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-bright); margin-bottom: 1.2rem; }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill { font-size: 0.78rem; padding: 0.28rem 0.75rem; border: 1px solid var(--border); color: rgba(247,249,247,0.65); border-radius: 2px; }
+  .edu-card { border: 1px solid var(--border); padding: 2.5rem 3rem; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: start; background: var(--card-bg); margin-bottom: 1.5px; }
+  .edu-degree { font-family: 'DM Serif Display', serif; font-size: 1.3rem; margin-bottom: 0.3rem; }
+  .edu-school { font-size: 0.87rem; color: var(--muted); margin-bottom: 0.75rem; }
+  .edu-details { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  .edu-detail { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.08em; color: var(--muted); }
+  .edu-detail span { color: var(--accent-bright); }
+  .edu-gpa { font-family: 'DM Serif Display', serif; font-size: 2rem; color: var(--accent-bright); text-align: right; }
+  .edu-gpa-label { font-family: 'DM Mono', monospace; font-size: 0.58rem; letter-spacing: 0.1em; color: var(--muted); text-align: right; text-transform: uppercase; margin-top: 0.2rem; }
+  footer { position: relative; z-index: 1; border-top: 1px solid var(--border); padding: 3rem; display: flex; justify-content: space-between; align-items: center; }
+  .footer-name { font-family: 'DM Serif Display', serif; font-size: 1.05rem; color: var(--accent-bright); }
+  .footer-links { display: flex; gap: 2rem; }
+  .footer-links a { font-family: 'DM Mono', monospace; font-size: 0.63rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--accent-bright); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+  @media (max-width: 900px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero, section { padding: 5rem 1.5rem 3rem; }
+    .stats-strip { grid-template-columns: repeat(2,1fr); margin: 0 1.5rem; }
+    .projects-grid, .skills-grid { grid-template-columns: 1fr; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .edu-card { grid-template-columns: 1fr; }
+    .edu-gpa { text-align: left; }
+    footer { flex-direction: column; gap: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Tyler Martins</div>
+  <ul class="nav-links">
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="https://www.linkedin.com/in/tylermartins/" target="_blank">LinkedIn ↗</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-content">
+    <p class="hero-eyebrow">Finance Portfolio · Cal Poly SLO · CFA Level I Candidate</p>
+    <h1>Tyler<br><em>Martins</em></h1>
+    <p class="hero-sub">Finance student at Cal Poly's Orfalea College of Business, specializing in financial modeling, derivatives, equity valuation, and data analytics. Previously at Foundation Capital and Harvest Management Partners.</p>
+    <div class="hero-tags">
+      <span class="tag">DCF & Equity Valuation</span>
+      <span class="tag">Options & Derivatives</span>
+      <span class="tag">Financial Modeling</span>
+      <span class="tag">Portfolio Analytics</span>
+      <span class="tag">M&A Advisory</span>
+      <span class="tag">Power BI / Power Query</span>
+    </div>
+    <div class="hero-ctas">
+      <a href="https://www.linkedin.com/in/tylermartins/" target="_blank" class="btn-primary">LinkedIn Profile</a>
+      <a href="#projects" class="btn-secondary">View Projects</a>
+    </div>
+  </div>
+</section>
+
+<div class="stats-strip">
+  <div class="stat-item"><span class="stat-number">3.5</span><span class="stat-label">GPA · Cal Poly</span></div>
+  <div class="stat-item"><span class="stat-number">100+</span><span class="stat-label">Companies Analyzed</span></div>
+  <div class="stat-item"><span class="stat-number">$6B</span><span class="stat-label">VC Portfolio (Foundation Capital)</span></div>
+  <div class="stat-item"><span class="stat-number">CFA</span><span class="stat-label">Level I Candidate · May 2026</span></div>
+</div>
+
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-num">01</span>
+    <h2 class="section-title">Academic Projects</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="projects-grid">
+
+    <div class="project-card reveal">
+      <div class="project-meta-top"><span class="project-type">Equity Valuation</span><span class="project-year">2025</span></div>
+      <h3>Waste Management, Inc. — Full-Cycle Valuation</h3>
+      <p class="project-desc">A comprehensive 9-workshop equity valuation of Waste Management (NYSE: WM) spanning comparable company analysis, 3-statement modeling, DCF, and Monte Carlo simulation using FactSet and Bloomberg data.</p>
+      <ul class="project-highlights">
+        <li>Built trading comps across 6 global peers — EV/EBITDA 13.6x, EV/Sales 5.1x, Forward P/E 22.9x</li>
+        <li>Developed multi-stage DCF with 5% CAGR and 500-iteration Monte Carlo simulation; VaR analysis at 1%/5%/10% thresholds</li>
+        <li>Modeled full 3-statement financials with common-size analysis and LTM forecasts projecting $30.6B in revenue by 2030</li>
+        <li>Calculated ROIC and WACC using on-the-run Treasury yields and re-levered beta from 6 comps; Python-coded the Monte Carlo engine</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tool-chip">Excel</span><span class="tool-chip">Python</span><span class="tool-chip">FactSet</span><span class="tool-chip">Bloomberg</span><span class="tool-chip">DCF</span><span class="tool-chip">Monte Carlo</span><span class="tool-chip">Trading Comps</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-meta-top"><span class="project-type">Derivatives · Options</span><span class="project-year">2025</span></div>
+      <h3>Supernova — Leveraged Options Replication on Tesla</h3>
+      <p class="project-desc">Designed a macro-driven leveraged replication strategy on TSLA using a call/put ladder across 20 strike prices, replicating the mechanics behind leveraged products like those offered on Robinhood.</p>
+      <ul class="project-highlights">
+        <li>Optimized call/put quantities across $220–$600 strikes to match any target leverage multiple (2x, 3x, etc.)</li>
+        <li>Built a live VBA macro that instantly recalculates replication cost and P&L as leverage input changes — priced at $122.01 for 2x</li>
+        <li>Minimized squared difference between strategy payoff and target leveraged return to achieve near-perfect replication</li>
+        <li>Documented asymmetric downside risk at each leverage level, mirroring real-world leveraged product disclosures</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tool-chip">Excel / VBA</span><span class="tool-chip">Options Pricing</span><span class="tool-chip">WSJ Option Data</span><span class="tool-chip">Payoff Modeling</span><span class="tool-chip">Leverage Replication</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-meta-top"><span class="project-type">Fraud Analysis · Derivatives</span><span class="project-year">2024</span></div>
+      <h3>Madoff Investigation, Part 1 — Split-Strike Backtest</h3>
+      <p class="project-desc">Backtested Madoff's claimed split-strike conversion strategy against actual market data (1991–2008) using Black-Scholes with and without volatility smile, proving the strategy was mathematically impossible as reported.</p>
+      <ul class="project-highlights">
+        <li>Modeled 5% and 7% OTM split-strike strategies with monthly Black-Scholes pricing using VIX as implied volatility across 17 years</li>
+        <li>Incorporated volatility smile for OTM options — strategy performed dramatically worse than Madoff's reported returns under realistic assumptions</li>
+        <li>Ran CAPM regressions against SPY and T-Bills; calculated alpha, beta, and statistical significance to quantify the fraud scale</li>
+        <li>Benchmarked Fairfield Fund vs. all strategies through 2001 and 2008 market crashes to demonstrate return impossibility</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tool-chip">Excel / VBA</span><span class="tool-chip">Black-Scholes</span><span class="tool-chip">Volatility Smile</span><span class="tool-chip">CAPM Regression</span><span class="tool-chip">VIX Data</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-meta-top"><span class="project-type">Portfolio Strategy · Options</span><span class="project-year">2024</span></div>
+      <h3>Madoff Investigation, Part 2 — CalPERS Strategy Advisory</h3>
+      <p class="project-desc">Developed and backtested four institutional options strategies (Iron Condor, Butterfly, Covered Call, Protective Put) on SPX and QQQ for a simulated CalPERS advisory engagement, comparing risk-adjusted performance from 2008 to present.</p>
+      <ul class="project-highlights">
+        <li>Iron Condor and Butterfly on SPX achieved near-zero beta (0.004 and 0.024), providing market-neutral institutional hedging</li>
+        <li>QQQ Covered Call delivered best performance: 16.4% annualized return, Sharpe ratio of 1.02, alpha of 0.11%/month</li>
+        <li>Built volatility smile models for SPX and QQQ across multiple strikes; used smile-adjusted Black-Scholes throughout with both weekly and monthly rebalancing</li>
+        <li>Delivered summary statistics comparing 8 strategies: returns, volatility, Sharpe/Treynor ratios, alpha, beta, and t-statistics</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tool-chip">Excel / VBA</span><span class="tool-chip">Iron Condor</span><span class="tool-chip">Butterfly Spread</span><span class="tool-chip">Covered Call</span><span class="tool-chip">Black-Scholes</span><span class="tool-chip">Risk Metrics</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-meta-top"><span class="project-type">Data Analytics · Dashboard</span><span class="project-year">2024</span></div>
+      <h3>FINRA — Financial Literacy & Income Inequality Dashboard</h3>
+      <p class="project-desc">Built an interactive Excel dashboard using Power Query to visualize financial literacy disparities across demographic groups using the FINRA National Financial Capability Study, revealing systemic inequality patterns.</p>
+      <ul class="project-highlights">
+        <li>Cleaned and transformed large-scale NFCS microdata using Power Query, engineering age buckets, race/ethnicity groups, and composite literacy scores</li>
+        <li>Created 7 chart types: bubble charts (literacy vs. self-assessment), heatmaps, demographic breakdowns, Q-Q distributions, and an overconfidence index</li>
+        <li>Analyzed literacy across gender, age, race, and education level — scoring interest calculation, inflation, bonds, and mortgage comprehension for thousands of respondents</li>
+        <li>Key findings: overconfidence bias prevalent across all demographics; education access significantly narrows racial literacy gap</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tool-chip">Excel</span><span class="tool-chip">Power Query</span><span class="tool-chip">Dashboard Design</span><span class="tool-chip">FINRA NFCS Data</span><span class="tool-chip">Data Visualization</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-meta-top"><span class="project-type">Real Options · Corporate Finance</span><span class="project-year">2024</span></div>
+      <h3>Shark Tank — Real Options Consulting Analysis</h3>
+      <p class="project-desc">Applied real options theory to Shark Tank deal scenarios, evaluating whether entrepreneurs should appear on the show and under what conditions accepting a deal maximizes firm value versus retaining equity.</p>
+      <ul class="project-highlights">
+        <li>Modeled baseline "don't appear" scenario (25% discount rate, 40% net margin, 10% growth) — $246M PV over 20 years</li>
+        <li>Valued "appear, reject deal" option: 12% publicity-boosted growth rate lifts equity value to $260M at 95% ownership; minimum required growth rate of 10.98%</li>
+        <li>Compared deal terms using DCF and real options framework to identify breakeven dilution structures</li>
+        <li>Built full sensitivity analysis on growth rate, competitive lifespan, and discount rate assumptions to stress-test all strategic options</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tool-chip">Excel</span><span class="tool-chip">Real Options</span><span class="tool-chip">DCF</span><span class="tool-chip">Sensitivity Analysis</span><span class="tool-chip">Corporate Finance</span>
+      </div>
+    </div>
+
+    <div class="project-card reveal">
+      <div class="project-meta-top"><span class="project-type">Index Strategies · Quant</span><span class="project-year">2025</span></div>
+      <h3>CBOE Index Options Strategies — Comparative Analysis</h3>
+      <p class="project-desc">Analyzed and compared 10 CBOE S&P 500 options-based index strategies (BXM, PUT, BFLY, CNDR, CLLZ, CMBO, BXMD, and others) vs. the S&P 500 Total Return index, using regression modeling and full distributional analysis.</p>
+      <ul class="project-highlights">
+        <li>PutWrite (PUT) achieved the best risk-adjusted return: Sharpe ratio of 0.652, annualized return of 9.7%, with lowest monthly volatility of the income strategies</li>
+        <li>Ran CAPM regressions for all 10 strategies: BXM R²=0.765, PUT R²=0.715, CLLZ R²=0.900; Iron Butterfly had near-zero beta (0.097), confirming market neutrality</li>
+        <li>Built Q-Q plots, rolling 12-month returns, and value-of-a-dollar comparisons; PUT showed negative skew of –2.0 and kurtosis of 8.9, confirming premium-collection tail risk</li>
+        <li>Computed Treynor ratios, up/down month counts, skewness, and kurtosis across all strategies to guide portfolio construction recommendations</li>
+      </ul>
+      <div class="project-tools">
+        <span class="tool-chip">Excel</span><span class="tool-chip">CAPM Regression</span><span class="tool-chip">CBOE Index Data</span><span class="tool-chip">Q-Q Analysis</span><span class="tool-chip">Sharpe / Treynor</span><span class="tool-chip">Options Strategy</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience" style="background: rgba(21,71,52,0.07);">
+  <div class="section-header reveal">
+    <span class="section-num">02</span>
+    <h2 class="section-title">Experience</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="experience-list">
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <p class="exp-period">Sep 2025 – Dec 2025</p>
+        <p class="exp-company">Harvest Management Partners<br>Campbell, CA (Remote)</p>
+      </div>
+      <div class="exp-right">
+        <h3 class="exp-role">Investment Banking Intern</h3>
+        <p class="exp-location">Boutique Tech M&A Advisory · Semiconductors & EDA</p>
+        <ul class="exp-bullets">
+          <li>Supported sell-side M&A processes for lower middle-market AI and semiconductor companies</li>
+          <li>Conducted industry research and financial analysis to develop executive summaries and identify strategic buyers based on competitive positioning</li>
+          <li>Performed acquirer outreach, scheduled meetings, and attended client discussions to advance deal processes</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-left">
+        <p class="exp-period">Jun 2024 – Aug 2025</p>
+        <p class="exp-company">Foundation Capital<br>Palo Alto, CA</p>
+      </div>
+      <div class="exp-right">
+        <h3 class="exp-role">Paid Intern</h3>
+        <p class="exp-location">$6B Venture Portfolio · Enterprise Software, Fintech & AI</p>
+        <ul class="exp-bullets">
+          <li>Analyzed 100+ private companies during due diligence and investment screening across market size, scalability, and competitive positioning</li>
+          <li>Managed cap tables for 10+ active funds; supported audit readiness, regulatory reporting, and equity waterfall reconciliation across LP and carry structures</li>
+          <li>Built automated financial reporting workflows for realized/unrealized gain-loss reports and NAV reconciliations using eFront, FactSet, Aumni, and Bloomberg</li>
+          <li>Constructed dynamic DCF, precedent transaction, and trading comps models; presented weekly Excel-driven portfolio reports in partner and IC meetings</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-num">03</span>
+    <h2 class="section-title">Skills & Tools</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="skills-grid reveal">
+    <div class="skill-group">
+      <p class="skill-group-title">Financial Modeling</p>
+      <div class="skill-list">
+        <span class="skill-pill">DCF Valuation</span><span class="skill-pill">LBO Modeling</span><span class="skill-pill">Trading Comps</span><span class="skill-pill">3-Statement Modeling</span><span class="skill-pill">Monte Carlo Simulation</span><span class="skill-pill">Real Options</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Derivatives & Strategies</p>
+      <div class="skill-list">
+        <span class="skill-pill">Black-Scholes</span><span class="skill-pill">Volatility Smile</span><span class="skill-pill">Iron Condor</span><span class="skill-pill">Butterfly Spread</span><span class="skill-pill">Covered Call</span><span class="skill-pill">Split-Strike Conversion</span><span class="skill-pill">Leverage Replication</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Programming & Analytics</p>
+      <div class="skill-list">
+        <span class="skill-pill">Python</span><span class="skill-pill">R</span><span class="skill-pill">SQL</span><span class="skill-pill">SAS</span><span class="skill-pill">VBA</span><span class="skill-pill">Power BI</span><span class="skill-pill">Power Query</span><span class="skill-pill">Advanced Excel</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Quantitative Methods</p>
+      <div class="skill-list">
+        <span class="skill-pill">CAPM Regression</span><span class="skill-pill">Q-Q Analysis</span><span class="skill-pill">Sharpe / Treynor Ratios</span><span class="skill-pill">Skewness & Kurtosis</span><span class="skill-pill">Value at Risk</span><span class="skill-pill">Econometrics</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Platforms & Data</p>
+      <div class="skill-list">
+        <span class="skill-pill">Bloomberg Terminal</span><span class="skill-pill">FactSet</span><span class="skill-pill">Capital IQ</span><span class="skill-pill">eFront</span><span class="skill-pill">Aumni</span><span class="skill-pill">Carta</span><span class="skill-pill">CBOE Data</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <p class="skill-group-title">Coursework</p>
+      <div class="skill-list">
+        <span class="skill-pill">Security Analysis</span><span class="skill-pill">Portfolio Management</span><span class="skill-pill">Futures & Options</span><span class="skill-pill">Fixed Income Markets</span><span class="skill-pill">Econometrics</span><span class="skill-pill">Corporate Finance</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education" style="background: rgba(21,71,52,0.07);">
+  <div class="section-header reveal">
+    <span class="section-num">04</span>
+    <h2 class="section-title">Education</h2>
+    <div class="section-line"></div>
+  </div>
+  <div class="reveal">
+    <div class="edu-card">
+      <div>
+        <h3 class="edu-degree">BS Business Administration — Financial Management</h3>
+        <p class="edu-school">California Polytechnic State University · Orfalea College of Business · San Luis Obispo, CA</p>
+        <div class="edu-details">
+          <span class="edu-detail">Graduating <span>2026</span></span>
+          <span class="edu-detail">Minor in <span>Statistics</span></span>
+          <span class="edu-detail"><span>CFA Level I Candidate</span> · May 2026</span>
+        </div>
+      </div>
+      <div><p class="edu-gpa">3.5</p><p class="edu-gpa-label">GPA</p></div>
+    </div>
+    <div class="edu-card" style="margin-top: 1.5px;">
+      <div>
+        <h3 class="edu-degree">High School Diploma</h3>
+        <p class="edu-school">Bellarmine College Preparatory · San Jose, CA</p>
+        <div class="edu-details">
+          <span class="edu-detail">Graduated <span>2022</span></span>
+          <span class="edu-detail">Varsity Captain — <span>Football & Rugby</span></span>
+        </div>
+      </div>
+      <div><p class="edu-gpa">3.9</p><p class="edu-gpa-label">GPA</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-name">Tyler Martins</div>
+  <div class="footer-links">
+    <a href="https://www.linkedin.com/in/tylermartins/" target="_blank">LinkedIn</a>
+    <a href="mailto:tmarti92@calpoly.edu">Email</a>
+    <a href="tel:4088077422">Phone</a>
+  </div>
+</footer>
+
+<script>
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
